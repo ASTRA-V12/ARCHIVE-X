@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enter Access Code</title>
+  <style>
+    body { display:flex; justify-content:center; align-items:center; height:100vh; background:#0f172a; color:#fff; font-family:sans-serif; }
+    .card { background:#1e293b; padding:30px; border-radius:12px; text-align:center; width:300px; }
+    input { width:100%; padding:10px; margin-bottom:10px; border-radius:6px; border:none; }
+    button { padding:10px 20px; border:none; border-radius:6px; background:#06b6d4; color:#000; font-weight:bold; cursor:pointer; }
+    .error { color:#ff8080; margin-top:10px; display:none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Enter Code</h2>
+    <input type="text" id="code" placeholder="Enter access code">
+    <button onclick="checkCode()">Go</button>
+    <div id="error" class="error">Invalid code. Try again.</div>
+  </div>
+
+  <script>
+    const CODE_MAP = {
+      '24X1010': '24X1010.html',
+      'HELLO123': 'HELLO123.html',
+      'ABCD999': 'ABCD999.html'
+    };
+
+    function checkCode() {
+      const code = document.getElementById('code').value.trim();
+      if (CODE_MAP[code]) {
+        window.location.href = CODE_MAP[code];
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
